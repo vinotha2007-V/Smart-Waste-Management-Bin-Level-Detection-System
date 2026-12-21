@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Waste Management Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div><span class="brand-mark">SW</span><div><h1>Smart Waste Management</h1><p>Software-only IoT simulation dashboard</p></div></div>
+    <div class="connection"><span id="mqtt-dot" class="dot offline"></span><span id="mqtt-label">Connecting</span></div>
+  </header>
+  <main>
+    <section class="stats" id="stats" aria-label="Dashboard summary"></section>
+    <section class="grid">
+      <article class="panel bins-panel"><div class="panel-heading"><div><h2>Bin Monitoring</h2><p id="updated-at">Waiting for telemetry</p></div><div class="filters"><input id="search" placeholder="Search bins"><select id="filter"><option value="all">All bins</option><option value="online">Online</option><option value="offline">Offline</option><option value="warning">Warning or higher</option></select></div></div><div id="bins" class="bin-list"></div></article>
+      <article class="panel"><div class="panel-heading"><h2>Bin Status Distribution</h2></div><div class="chart-wrap"><canvas id="status-chart"></canvas></div></article>
+      <article class="panel"><div class="panel-heading"><h2>Historical Fill Levels</h2><select id="history-bin"></select></div><div class="chart-wrap"><canvas id="history-chart"></canvas></div></article>
+      <article class="panel alerts-panel"><div class="panel-heading"><h2>Alert History</h2><button id="ack-all" class="button">Acknowledge visible</button></div><div id="alerts" class="alert-list"></div></article>
+    </section>
+    <section class="panel analytics"><div class="panel-heading"><h2>Analytics</h2><span class="simulation-label">Simulated data only</span></div><div id="analytics" class="analytics-grid"></div></section>
+  </main>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
